@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "openai-route-check"
+version = "0.1.0"
+description = "Reveal which OpenAI-compatible HTTP route a client actually sends"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [{name = "Foma", email = "foma@bokonon.ai"}]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+]
+
+[project.scripts]
+openai-route-check = "openai_route_check:main"
+
+[tool.setuptools]
+py-modules = ["openai_route_check"]

@@ -1,0 +1,23 @@
+{
+  "model": "local-model",
+  "input": [
+    {
+      "role": "user",
+      "content": "Return one JSON object."
+    }
+  ],
+  "text": {
+    "format": {
+      "type": "json_schema",
+      "name": "answer",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "answer": {"type": "string"}
+        },
+        "required": ["answer"],
+        "additionalProperties": false
+      }
+    }
+  }
+}
