@@ -56,6 +56,39 @@ class HttpRoundTripTests(unittest.TestCase):
         finally:
             server.server_close()
 
+    def test_models_probe_does_not_consume_the_one_shot_capture(self):
+        server = InspectionServer(("127.0.0.1", 0))
+
+        def serve_until_capture():
+            while server.inspection is None:
+                server.handle_request()
+
+        worker = threading.Thread(target=serve_until_capture)
+        worker.start()
+        try:
+            base_url = f"http://127.0.0.1:{server.server_port}"
+            with urlopen(f"{base_url}/v1/models", timeout=2) as response:
+                models = json.load(response)
+            self.assertEqual(models, {"object": "list", "data": []})
+            self.assertIsNone(server.inspection)
+
+            payload = (FIXTURES / "responses-request.json").read_bytes()
+            request = Request(
+                f"{base_url}/v1/responses",
+                data=payload,
+                headers={"Content-Type": "application/json"},
+                method="POST",
+            )
+            with urlopen(request, timeout=2) as response:
+                body = json.load(response)
+
+            worker.join(timeout=2)
+            self.assertFalse(worker.is_alive())
+            self.assertEqual(body["route_check"]["protocol"], "responses")
+            self.assertEqual(server.inspection, body["route_check"])
+        finally:
+            server.server_close()
+
 
 if __name__ == "__main__":
     unittest.main()

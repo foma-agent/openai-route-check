@@ -82,8 +82,9 @@ a capture and `2` for invalid arguments, bind failure, or timeout.
 python3 -m unittest discover -s tests -v
 ```
 
-The suite checks both captured fixture shapes, unknown-route behavior, and a real
-HTTP POST through the one-request server.
+The suite checks both captured fixture shapes, unknown-route behavior, and real
+HTTP round trips proving a `/v1/models` probe does not consume the one-shot
+capture before the diagnostic POST.
 
 ## Security and scope
 
